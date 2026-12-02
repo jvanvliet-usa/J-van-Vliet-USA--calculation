@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculation JVV USA INC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Colores corporativos Van Vliet (tomados del logo) */
+  :root{
+    --navy:#15447f; --red:#d9332d; --gold:#f9d437; --gold-soft:#fdf2b9; --cream:#fefcf3;
+    --bg:#f6f7fa; --card:#fff; --ink:var(--navy); --text:#23272f; --muted:#6c7383; --line:#e2e6ee;
+    --field:#f3f5f9; --accent:var(--red); --band:var(--gold-soft);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);}
+  .top{background:var(--navy);border-bottom:5px solid var(--gold)}
+  .brand{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+  .brand img{width:68px;height:68px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+  .brand b{display:block;font-size:18px;font-weight:700;color:#fff;letter-spacing:.01em}
+  .brand span{font-size:12.5px;color:var(--gold)}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 20px 48px}
+  .tabs{display:inline-flex;background:#e6eaf2;border-radius:8px;padding:3px;margin-bottom:18px}
+  .tabs a{font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:none;padding:7px 18px;border-radius:6px}
+  .tabs a.on{background:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+  h1{font-size:30px;font-weight:800;margin:0 0 8px;color:var(--ink);letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:13.5px;line-height:1.5;max-width:520px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  @media(max-width:740px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 18px}
+  .card{border-top:4px solid var(--navy)}
+  .card.res{border-top-color:var(--red)}
+  .card h2{font-size:11px;font-weight:700;margin:0 0 18px;text-transform:uppercase;letter-spacing:.08em;color:var(--navy)}
+  label{display:block;font-size:13px;font-weight:500;margin:0 0 6px;color:var(--text)}
+  .field{margin-bottom:14px}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .in{display:flex;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .in:focus-within{border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px rgba(249,212,55,.45)}
+  .in input,.in select{flex:1;border:0;background:transparent;padding:10px 12px;font:inherit;font-size:14px;outline:none;min-width:0;color:var(--text)}
+  .in select{cursor:pointer}
+  .in span{padding:0 12px;color:var(--muted);font-size:12px;white-space:nowrap}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
+  [hidden]{display:none!important}
+  details{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+  summary{font-size:13px;font-weight:500;cursor:pointer;list-style:none}
+  summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .15s}
+  details[open] summary::before{transform:rotate(90deg)}
+  summary::-webkit-details-marker{display:none}
+  details .two{margin-top:14px}
+  .btns{display:flex;gap:10px;margin-top:18px}
+  button{font:inherit;font-size:13.5px;font-weight:500;border-radius:6px;padding:9px 14px;cursor:pointer}
+  .primary{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+  .primary:hover{filter:brightness(.92)}
+  .ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+  .ghost:hover{background:var(--navy);color:#fff}
+  .err{color:var(--accent);font-size:12.5px;margin-top:10px;min-height:1em}
+
+  .prod{font-size:15px;font-weight:600;margin:0 0 2px;color:var(--ink)}
+  .big{display:flex;align-items:baseline;gap:6px}
+  .big b{font-size:40px;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+  .big span{color:var(--muted);font-size:13px}
+  .exact{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .band{display:flex;justify-content:space-between;align-items:center;background:var(--band);border-left:4px solid var(--gold);border-radius:6px;padding:11px 12px;margin:16px 0 14px;font-size:13.5px;color:var(--navy)}
+  .band b{font-size:15px;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  th{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;padding:6px 4px 8px;border-bottom:1px solid var(--line)}
+  th:not(:first-child),td:not(:first-child){text-align:right}
+  td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+  td small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  th{color:var(--navy)}
+  tr.total td{font-weight:700;color:var(--navy);border-bottom:0;border-top:2px solid var(--gold);background:var(--cream)}
+  .foot{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="top">
+  <header class="brand">
+    <img src="logo.webp" alt="Van Vliet Flower Group">
+    <div><b>Calculation JVV USA INC</b><span>Van Vliet Flower Group</span></div>
+  </header>
+</div>
+<div class="wrap">
+  <nav class="tabs">
+    <a href="#rosa" data-p="rosa">Rosa</a>
+    <a href="#hydrangea" data-p="hydrangea">Hydrangea</a>
+    <a href="#others" data-p="others">Others</a>
+  </nav>
+  <h1 id="h1">Precio de venta Rosas</h1>
+  <p class="sub">Digite los datos de la caja. El precio de venta por tallo suma la compra, los costos de Anthony, Freight, Handling, la utilidad por caja y el Import Duty.</p>
+
+  <div class="grid">
+    <form class="card" id="f">
+      <h2>Datos del producto</h2>
+
+      <div class="field"><label for="title">Titulo</label>
+        <div class="in"><input id="title" type="text"></div></div>
+
+      <div class="two">
+        <div class="field" id="lenField"><label for="len">Length</label>
+          <div class="in"><input id="len" type="number" step="any"><span>cm</span></div></div>
+        <div class="field" id="gradeField" hidden><label for="grade">Grade</label>
+          <div class="in"><select id="grade"></select></div>
+          <div class="hint">Llena tallos y precio de la hoja</div></div>
+        <div class="field"><label for="stems">No. Stems</label>
+          <div class="in"><input id="stems" type="number" step="1" min="1"><span>tallos</span></div>
+          <div class="hint">Tallos por caja</div></div>
+      </div>
+
+      <div class="two">
+        <div class="field"><label for="price">Price</label>
+          <div class="in"><input id="price" type="number" step="any" min="0"><span>USD</span></div>
+          <div class="hint">Compra por tallo</div></div>
+        <div class="field"><label for="weight">Weight</label>
+          <div class="in"><input id="weight" type="number" step="any" min="0"><span>kg</span></div>
+          <div class="hint">Peso de la caja</div></div>
+      </div>
+
+      <div class="field"><label for="profit">Profit x Box</label>
+        <div class="in"><input id="profit" type="number" step="any" min="0"><span>USD</span></div>
+        <div class="hint">Utilidad por caja</div></div>
+
+      <details>
+        <summary id="costSum">Costos base</summary>
+        <div class="two">
+          <div class="field"><label for="r7">Anthony price p/kg · R7</label>
+            <div class="in"><input id="r7" type="number" step="any"><span>USD/kg</span></div></div>
+          <div class="field"><label for="r9">Freight price p/kg · R9</label>
+            <div class="in"><input id="r9" type="number" step="any"><span>USD/kg</span></div></div>
+          <div class="field"><label for="r10">Handling VV NY p/box · R10</label>
+            <div class="in"><input id="r10" type="number" step="any"><span>USD/caja</span></div></div>
+          <div class="field"><label for="r14">Import duty · R14</label>
+            <div class="in"><input id="r14" type="number" step="any"><span>%</span></div></div>
+        </div>
+      </details>
+
+      <div class="btns">
+        <button type="submit" class="primary">Calcular</button>
+        <button type="button" class="ghost" id="reset">Restablecer ejemplo</button>
+      </div>
+      <div class="err" id="err"></div>
+    </form>
+
+    <div class="card res">
+      <h2>Precio de venta</h2>
+      <p class="prod" id="prod">—</p>
+      <div class="big"><b id="sale">—</b><span>por tallo</span></div>
+      <div class="exact" id="exact">&nbsp;</div>
+
+      <div class="band"><span id="boxLbl">Venta por caja</span><b id="saleBox">—</b></div>
+
+      <table>
+        <thead><tr><th>Concepto</th><th>Por tallo</th><th>%</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="foot" id="foot"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRODUCTS={
+  rosa:{
+    h1:'Precio de venta Rosas', sheet:'Colombia-Bogotá-Miami', size:'len',
+    ex:{title:'Rosa',len:40,stems:350,price:0.25,weight:20,profit:25,r7:0.80,r9:1.87,r10:5.50,r14:12.5}
+  },
+  hydrangea:{
+    h1:'Precio de venta Hydrangeas', sheet:'Colombia-Medellín-Miami', size:'grade',
+    grades:{Select:{stems:45,price:0.63},Prem:{stems:40,price:1.35},Extra:{stems:30,price:0.55},Jumbo:{stems:30,price:0.48}},
+    ex:{title:'Hydrangea',grade:'Select',stems:45,price:0.63,weight:5.5,profit:11,r7:0.80,r9:1.93,r10:5.00,r14:12.5}
+  },
+  others:{
+    h1:'Precio de venta Others', sheet:'Colombia-Bogotá-Miami', size:'grade',
+    grades:{Select:{stems:700,price:0.13},Prem:{stems:500,price:0.17},Extra:{stems:100,price:0.65},Jumbo:{stems:180,price:0.48}},
+    ex:{title:'Others',grade:'Select',stems:700,price:0.13,weight:4.5,profit:11,r7:0.80,r9:1.87,r10:5.50,r14:12.5}
+  }
+};
+const FIELDS=['title','len','grade','stems','price','weight','profit','r7','r9','r10','r14'];
+const state={};
+let cur=null;
+
+const $=id=>document.getElementById(id);
+const n=id=>parseFloat($(id).value);
+function fmt(v,d){
+  const [i,dec]=Math.abs(v).toFixed(d).split('.');
+  return (v<0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(dec?','+dec:'');
+}
+const usd=(v,d=2)=>'$'+fmt(v,d);
+const num=(v,d)=>fmt(v,d).replace(/,?0+$/,'')||'0';
+
+function save(){ if(cur){state[cur]={};FIELDS.forEach(k=>state[cur][k]=$(k).value);} }
+function fill(vals){ FIELDS.forEach(k=>{ if(vals[k]!==undefined) $(k).value=vals[k]; }); }
+
+function switchTo(p){
+  if(!PRODUCTS[p]) p='rosa';
+  if(p===cur) return;
+  save();
+  cur=p; const P=PRODUCTS[p];
+  document.body.className='p-'+p;
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  $('h1').textContent=P.h1;
+  $('costSum').textContent=`Costos base (de la hoja ${P.sheet})`;
+  $('lenField').hidden=P.size!=='len';
+  $('gradeField').hidden=P.size!=='grade';
+  if(P.grades) $('grade').innerHTML=Object.keys(P.grades).map(g=>`<option>${g}</option>`).join('');
+  fill(state[p]||P.ex);
+  calc();
+}
+
+function calc(){
+  const P=PRODUCTS[cur];
+  const title=$('title').value.trim()||'Producto';
+  const size=P.size==='len' ? ($('len').value!==''?` ${$('len').value} cm`:'') : ` ${$('grade').value}`;
+  const stems=n('stems'), price=n('price'), w=n('weight'), profit=n('profit');
+  const r7=n('r7'), r9=n('r9'), r10=n('r10'), r14p=n('r14'), r14=r14p/100;
+  if([stems,price,w,profit,r7,r9,r10,r14].some(v=>!isFinite(v))||stems<=0){
+    $('err').textContent='Completa todos los campos (No. Stems debe ser mayor que 0).';
+    return;
+  }
+  $('err').textContent='';
+  const st=fmt(stems,0), wk=num(w,2);
+  const items=[
+    ['Compra (Price)','Dato digitado',price],
+    ['Anthony',`${usd(r7)}/kg × ${wk} kg ÷ ${st} tallos`,r7*w/stems],
+    ['Freight',`${usd(r9)}/kg × ${wk} kg ÷ ${st} tallos`,r9*w/stems],
+    ['Handling VV NY',`${usd(r10)}/caja ÷ ${st} tallos`,r10/stems],
+    ['Profit',`${usd(profit)}/caja ÷ ${st} tallos`,profit/stems],
+    ['Import Duty',`${num(r14p,2)}% de la compra`,price*r14],
+  ];
+  const sale=items.reduce((a,x)=>a+x[2],0);
+  const pct=v=>sale>0?fmt(v/sale*100,1)+'%':'—';
+
+  $('prod').textContent=title+size;
+  $('sale').textContent=usd(sale,2);
+  $('exact').textContent='Valor exacto: '+usd(sale,4);
+  $('boxLbl').textContent=`Venta por caja (${st} tallos)`;
+  $('saleBox').textContent=usd(sale*stems,2);
+  $('rows').innerHTML=items.map(([c,s,v])=>
+    `<tr><td>${c}<small>${s}</small></td><td>${usd(v,3)}</td><td>${pct(v)}</td></tr>`).join('')+
+    `<tr class="total"><td>Precio de venta</td><td>${usd(sale,3)}</td><td>${sale>0?'100,0%':'—'}</td></tr>`;
+  $('foot').textContent=`Costos base: Anthony ${usd(r7)}/kg, Freight ${usd(r9)}/kg, Handling ${usd(r10)}/caja, Import Duty ${num(r14p,2)}%.`;
+}
+
+$('grade').addEventListener('change',()=>{
+  const g=PRODUCTS[cur].grades?.[$('grade').value];
+  if(g){$('stems').value=g.stems;$('price').value=g.price;}
+  calc();
+});
+$('f').addEventListener('submit',e=>{e.preventDefault();calc();});
+document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',calc));
+$('reset').addEventListener('click',()=>{
+  const P=PRODUCTS[cur];
+  if(P.grades) $('grade').innerHTML=Object.keys(P.grades).map(g=>`<option>${g}</option>`).join('');
+  fill(P.ex); calc();
+});
+window.addEventListener('hashchange',()=>switchTo(location.hash.slice(1)));
+switchTo(location.hash.slice(1)||'rosa');
+</script>
+</body>
+</html>
