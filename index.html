@@ -3,118 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculation JVV USA INC – V-Day</title>
+<title>Calculation JVV USA INC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Colores corporativos Van Vliet (tomados del logo) */
   :root{
     --navy:#15447f; --red:#d9332d; --gold:#f9d437; --gold-soft:#fdf2b9; --cream:#fefcf3;
     --bg:#f6f7fa; --card:#fff; --ink:var(--navy); --text:#23272f; --muted:#6c7383; --line:#e2e6ee;
-    --field:#f3f5f9;
+    --field:#f3f5f9; --accent:var(--red); --band:var(--gold-soft);
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);}
   .top{background:var(--navy);border-bottom:5px solid var(--gold)}
-  .brand{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+  .brand{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
   .brand img{width:68px;height:68px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
   .brand b{display:block;font-size:18px;font-weight:700;color:#fff;letter-spacing:.01em}
   .brand span{font-size:12.5px;color:var(--gold)}
-  .wrap{max-width:960px;margin:0 auto;padding:22px 20px 56px}
-  .tabs{display:flex;flex-wrap:wrap;gap:4px;background:#e6eaf2;border-radius:8px;padding:3px;margin-bottom:18px;width:fit-content;max-width:100%}
-  .tabs button{font:inherit;font-size:13.5px;font-weight:600;color:var(--navy);background:none;border:0;padding:7px 16px;border-radius:6px;cursor:pointer}
-  .tabs button.on{background:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
-  .tabs button.add{color:var(--muted);font-weight:500}
-  .tabs button.add:hover{color:var(--navy)}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 20px 48px}
+  .tabs{display:inline-flex;background:#e6eaf2;border-radius:8px;padding:3px;margin-bottom:18px}
+  .tabs a{font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:none;padding:7px 18px;border-radius:6px}
+  .tabs a.on{background:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
   h1{font-size:30px;font-weight:800;margin:0 0 8px;color:var(--ink);letter-spacing:-.01em}
-  .sub{color:var(--muted);margin:0 0 22px;font-size:13.5px;line-height:1.5;max-width:600px}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:13.5px;line-height:1.5;max-width:520px}
   .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:10px;padding:20px 18px}
+  @media(max-width:740px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 18px}
+  .card{border-top:4px solid var(--navy)}
   .card.res{border-top-color:var(--red)}
-  .card.cfg{border-top-color:var(--gold);margin-top:16px}
-  .card.sum{margin-top:16px}
   .card h2{font-size:11px;font-weight:700;margin:0 0 18px;text-transform:uppercase;letter-spacing:.08em;color:var(--navy)}
-  .card h3{font-size:13px;font-weight:700;color:var(--navy);margin:22px 0 10px}
   label{display:block;font-size:13px;font-weight:500;margin:0 0 6px;color:var(--text)}
   .field{margin-bottom:14px}
   .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-  .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  @media(max-width:560px){.three{grid-template-columns:1fr}}
   .in{display:flex;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:6px;overflow:hidden}
   .in:focus-within{border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px rgba(249,212,55,.45)}
   .in input,.in select{flex:1;border:0;background:transparent;padding:10px 12px;font:inherit;font-size:14px;outline:none;min-width:0;color:var(--text)}
   .in select{cursor:pointer}
   .in span{padding:0 12px;color:var(--muted);font-size:12px;white-space:nowrap}
   .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
-  .seg{display:flex;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:2px;margin-bottom:6px}
-  .seg button{flex:1;font:inherit;font-size:12.5px;font-weight:600;border:0;background:none;padding:6px;border-radius:4px;color:var(--muted);cursor:pointer}
-  .seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(0,0,0,.1)}
-  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  button{font:inherit}
-  .btn{font-size:13.5px;font-weight:500;border-radius:6px;padding:9px 14px;cursor:pointer}
-  .primary{background:var(--red);color:#fff;border:1px solid var(--red)}
+  [hidden]{display:none!important}
+  details{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+  summary{font-size:13px;font-weight:500;cursor:pointer;list-style:none}
+  summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .15s}
+  details[open] summary::before{transform:rotate(90deg)}
+  summary::-webkit-details-marker{display:none}
+  details .two{margin-top:14px}
+  .btns{display:flex;gap:10px;margin-top:18px}
+  button{font:inherit;font-size:13.5px;font-weight:500;border-radius:6px;padding:9px 14px;cursor:pointer}
+  .primary{background:var(--accent);color:#fff;border:1px solid var(--accent)}
   .primary:hover{filter:brightness(.92)}
   .ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
   .ghost:hover{background:var(--navy);color:#fff}
-  .danger{background:#fff;color:#a3261f;border:1px solid #e3b4b0}
-  .danger:hover{background:#a3261f;color:#fff}
-  .small{font-size:12.5px;padding:7px 11px}
-  .err{color:var(--red);font-size:12.5px;margin-top:10px;min-height:1em}
+  .err{color:var(--accent);font-size:12.5px;margin-top:10px;min-height:1em}
 
   .prod{font-size:15px;font-weight:600;margin:0 0 2px;color:var(--ink)}
   .big{display:flex;align-items:baseline;gap:6px}
-  .big b{font-size:40px;font-weight:800;color:var(--red);line-height:1.1;font-variant-numeric:tabular-nums}
+  .big b{font-size:40px;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
   .big span{color:var(--muted);font-size:13px}
   .exact{font-size:11.5px;color:var(--muted);margin-top:2px}
-  .band{display:flex;justify-content:space-between;align-items:center;background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:6px;padding:11px 12px;margin:16px 0 14px;font-size:13.5px;color:var(--navy)}
+  .band{display:flex;justify-content:space-between;align-items:center;background:var(--band);border-left:4px solid var(--gold);border-radius:6px;padding:11px 12px;margin:16px 0 14px;font-size:13.5px;color:var(--navy)}
   .band b{font-size:15px;font-variant-numeric:tabular-nums}
   table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
-  th{white-space:nowrap;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--navy);text-align:left;padding:6px 4px 8px;border-bottom:1px solid var(--line)}
-  .num{text-align:right}
+  th{white-space:nowrap;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;padding:6px 4px 8px;border-bottom:1px solid var(--line)}
+  th:not(:first-child),td:not(:first-child){text-align:right}
   td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
   td small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  th{color:var(--navy)}
   tr.total td{font-weight:700;color:var(--navy);border-bottom:0;border-top:2px solid var(--gold);background:var(--cream)}
-  tr.sel td{background:var(--cream);font-weight:600}
   .foot{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
-
-  /* tablas editables */
-  .edit td{padding:5px 4px}
-  .edit input,.edit select{width:100%;font:inherit;font-size:13.5px;padding:7px 8px;border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--text)}
-  .edit input:focus,.edit select:focus{outline:none;border-color:var(--navy);background:#fff}
-  .edit .x{width:32px;text-align:center}
-  .x button{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:4px 6px;border-radius:4px}
-  .x button:hover{color:#a3261f;background:#fbeceb}
-  .tbl-scroll{overflow-x:auto}
-  details.backup{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
-  details.backup summary{font-size:13px;font-weight:500;cursor:pointer}
-  textarea{width:100%;min-height:110px;font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:10px;background:var(--field)}
-  .note{font-size:12px;color:var(--muted);margin-top:6px}
-  .saved{font-size:12px;color:#2f6b3a;margin-left:auto;align-self:center}
 </style>
 </head>
 <body>
 <div class="top">
   <header class="brand">
     <img src="logo.webp" alt="Van Vliet Flower Group">
-    <div><b>Calculation JVV USA INC</b><span>Van Vliet Flower Group · V-Day</span></div>
+    <div><b>Calculation JVV USA INC</b><span>Van Vliet Flower Group</span></div>
   </header>
 </div>
-
 <div class="wrap">
-  <nav class="tabs" id="tabs"></nav>
-  <h1 id="h1">Precio de venta V-Day</h1>
-  <p class="sub">Digite los datos de la caja. El precio de venta por tallo suma la compra, cada costo de la configuración V-Day y el profit. Todos los costos, grados y flores se pueden modificar abajo en <b>Configuración V-Day</b>.</p>
+  <nav class="tabs">
+    <a href="#rosa" data-p="rosa">Rosa</a>
+    <a href="#hydrangea" data-p="hydrangea">Hydrangea</a>
+    <a href="#others" data-p="others">Others</a>
+  </nav>
+  <h1 id="h1">Precio de venta Rosas</h1>
+  <p class="sub">Digite los datos de la caja. El precio de venta por tallo suma la compra, los costos de Anthony, Freight, Handling, la utilidad por caja y el Import Duty.</p>
 
   <div class="grid">
     <form class="card" id="f">
       <h2>Datos del producto</h2>
+
       <div class="field"><label for="title">Titulo</label>
         <div class="in"><input id="title" type="text"></div></div>
 
       <div class="two">
-        <div class="field"><label for="grade" id="gradeLbl">Grade</label>
+        <div class="field" id="lenField"><label for="len">Length</label>
+          <div class="in"><input id="len" type="number" step="any"><span>cm</span></div></div>
+        <div class="field" id="gradeField" hidden><label for="grade">Grade</label>
           <div class="in"><select id="grade"></select></div>
-          <div class="hint">Llena tallos y precio</div></div>
+          <div class="hint">Llena tallos y precio de la hoja</div></div>
         <div class="field"><label for="stems">No. Stems</label>
           <div class="in"><input id="stems" type="number" step="1" min="1"><span>tallos</span></div>
           <div class="hint">Tallos por caja</div></div>
@@ -129,17 +116,30 @@
           <div class="hint">Peso de la caja</div></div>
       </div>
 
-      <div class="field"><label>Profit</label>
-        <div class="seg" id="pmode">
-          <button type="button" data-m="box">Por caja (USD)</button>
-          <button type="button" data-m="pct">Porcentaje (%)</button>
+      <div class="two">
+        <div class="field"><label for="profit">Profit x Box</label>
+          <div class="in"><input id="profit" type="number" step="any" min="0"><span>USD</span></div>
+          <div class="hint">Utilidad por caja</div></div>
+        <div class="field"><label for="r9">Freight</label>
+          <div class="in"><input id="r9" type="number" step="any" min="0"><span>USD/kg</span></div>
+          <div class="hint">Precio del flete por kg</div></div>
+      </div>
+
+      <details>
+        <summary id="costSum">Costos base</summary>
+        <div class="two">
+          <div class="field"><label for="r7">Anthony price p/kg · R7</label>
+            <div class="in"><input id="r7" type="number" step="any"><span>USD/kg</span></div></div>
+          <div class="field"><label for="r10">Handling VV NY p/box · R10</label>
+            <div class="in"><input id="r10" type="number" step="any"><span>USD/caja</span></div></div>
+          <div class="field"><label for="r14">Import duty · R14</label>
+            <div class="in"><input id="r14" type="number" step="any"><span>%</span></div></div>
         </div>
-        <div class="in"><input id="profit" type="number" step="any" min="0"><span id="profitUnit">USD</span></div>
-        <div class="hint" id="profitHint"></div></div>
+      </details>
 
       <div class="btns">
-        <button type="submit" class="btn primary">Calcular</button>
-        <button type="button" class="btn ghost" id="resetForm">Restablecer datos</button>
+        <button type="submit" class="primary">Calcular</button>
+        <button type="button" class="ghost" id="reset">Restablecer ejemplo</button>
       </div>
       <div class="err" id="err"></div>
     </form>
@@ -149,343 +149,115 @@
       <p class="prod" id="prod">—</p>
       <div class="big"><b id="sale">—</b><span>por tallo</span></div>
       <div class="exact" id="exact">&nbsp;</div>
+
       <div class="band"><span id="boxLbl">Venta por caja</span><b id="saleBox">—</b></div>
+
       <table>
-        <thead><tr><th>Concepto</th><th class="num">Por tallo</th><th class="num">%</th></tr></thead>
+        <thead><tr><th>Concepto</th><th>Por tallo</th><th>%</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
       <div class="foot" id="foot"></div>
     </div>
   </div>
-
-  <div class="card sum">
-    <h2>Resumen por grado</h2>
-    <div class="tbl-scroll"><table>
-      <thead><tr><th id="sumGrade">Grado</th><th class="num">Tallos</th><th class="num">Compra</th><th class="num">Venta / tallo</th><th class="num">Venta / caja</th></tr></thead>
-      <tbody id="sumRows"></tbody>
-    </table></div>
-    <div class="foot">Calculado con el peso y el profit del formulario y los costos de la configuración V-Day.</div>
-  </div>
-
-  <div class="card cfg">
-    <h2 id="cfgTitle">Configuración V-Day</h2>
-
-    <div class="three">
-      <div class="field"><label for="cName">Nombre de la flor</label>
-        <div class="in"><input id="cName" type="text"></div></div>
-      <div class="field"><label for="cSize">Medida</label>
-        <div class="in"><select id="cSize"><option value="Length">Length (cm)</option><option value="Grade">Grade</option></select></div></div>
-      <div class="field"><label for="cWeight">Peso por caja</label>
-        <div class="in"><input id="cWeight" type="number" step="any" min="0"><span>kg</span></div></div>
-    </div>
-    <div class="two">
-      <div class="field"><label for="cSheet">Ruta / hoja</label>
-        <div class="in"><input id="cSheet" type="text" placeholder="Ej: Colombia-Bogotá-Miami"></div></div>
-      <div class="field"><label>Profit por defecto</label>
-        <div class="two" style="gap:8px">
-          <div class="in"><select id="cPMode"><option value="box">USD por caja</option><option value="pct">% sobre costo</option></select></div>
-          <div class="in"><input id="cProfit" type="number" step="any" min="0"></div>
-        </div></div>
-    </div>
-
-    <h3>Grados y tallos</h3>
-    <div class="tbl-scroll"><table class="edit">
-      <thead><tr><th id="gHead">Grado</th><th>Tallos por caja</th><th>Price (USD/tallo)</th><th class="x"></th></tr></thead>
-      <tbody id="gRows"></tbody>
-    </table></div>
-    <div class="btns" style="margin-top:8px"><button type="button" class="btn ghost small" id="addGrade">+ Agregar grado</button></div>
-
-    <h3>Costos</h3>
-    <div class="tbl-scroll"><table class="edit">
-      <thead><tr><th>Concepto</th><th>Tipo</th><th>Valor</th><th class="x"></th></tr></thead>
-      <tbody id="cRows"></tbody>
-    </table></div>
-    <div class="note">Tipos: <b>USD por kg</b> se multiplica por el peso y se divide por los tallos · <b>USD por caja</b> se divide por los tallos · <b>USD por tallo</b> se suma directo · <b>% de la compra</b> se aplica sobre el Price (como el Import Duty). Poner un costo en 0 lo deja sin efecto.</div>
-    <div class="btns" style="margin-top:10px"><button type="button" class="btn ghost small" id="addCost">+ Agregar concepto</button></div>
-
-    <div class="btns" style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px">
-      <button type="button" class="btn danger small" id="delFlower">Eliminar esta flor</button>
-      <button type="button" class="btn ghost small" id="resetAll">Restablecer todo a los valores originales</button>
-      <span class="saved" id="saved"></span>
-    </div>
-    <div id="confirm" class="note" hidden></div>
-
-    <details class="backup">
-      <summary>Respaldo de la configuración (para pasarla a otro computador)</summary>
-      <div class="note">Copia este texto y pégalo en la calculadora del otro computador, luego pulsa <b>Cargar</b>. Los cambios se guardan solo en este navegador.</div>
-      <textarea id="json" spellcheck="false"></textarea>
-      <div class="btns" style="margin-top:8px">
-        <button type="button" class="btn ghost small" id="copyJson">Copiar</button>
-        <button type="button" class="btn ghost small" id="loadJson">Cargar</button>
-        <span class="saved" id="jsonMsg"></span>
-      </div>
-    </details>
-  </div>
 </div>
 
 <script>
-const KEY='jvv-vday-config-v1';
-const TYPES={kg:'USD por kg',box:'USD por caja',stem:'USD por tallo',pct:'% de la compra'};
-const baseCosts=(freight,handling)=>[
-  {name:'Anthony',type:'kg',value:0.80},
-  {name:'Box Price',type:'box',value:0},
-  {name:'Freight',type:'kg',value:freight},
-  {name:'Handling VV NY',type:'box',value:handling},
-  {name:'Agent',type:'box',value:0},
-  {name:'Import Duty',type:'pct',value:12.5},
-];
-function defaults(){
-  return {products:[
-    {name:'Rosa',size:'Length',sheet:'Colombia-Bogotá-Miami',weight:18,pmode:'box',profit:15,
-     grades:[{name:'40',stems:300,price:0.30},{name:'50',stems:250,price:0.24},{name:'60',stems:200,price:0.44},{name:'70',stems:150,price:1.50}],
-     costs:baseCosts(1.87,5.50)},
-    {name:'Hydrangea',size:'Grade',sheet:'Colombia-Medellín-Miami',weight:5.5,pmode:'box',profit:11,
-     grades:[{name:'Select',stems:45,price:0.63},{name:'Prem',stems:40,price:1.35},{name:'Extra',stems:30,price:0.55},{name:'Jumbo',stems:30,price:0.48}],
-     costs:baseCosts(1.93,5.00)},
-    {name:'Others',size:'Grade',sheet:'Colombia-Bogotá-Miami',weight:4.5,pmode:'box',profit:11,
-     grades:[{name:'Select',stems:700,price:0.13},{name:'Prem',stems:500,price:0.17},{name:'Extra',stems:100,price:0.65},{name:'Jumbo',stems:180,price:0.48}],
-     costs:baseCosts(1.87,5.50)},
-  ]};
-}
-const clone=o=>JSON.parse(JSON.stringify(o));
-function valid(c){return c&&Array.isArray(c.products)&&c.products.length&&c.products.every(p=>p&&Array.isArray(p.grades)&&Array.isArray(p.costs));}
-function load(){try{const c=JSON.parse(localStorage.getItem(KEY));if(valid(c))return c;}catch(e){}return defaults();}
-let cfg=load();
-let cur=0;
-let form=null; // valores del formulario de la flor actual
-let saveTimer=null;
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(cfg));$('saved').textContent='Cambios guardados';}
-  catch(e){$('saved').textContent='No se pudo guardar en este navegador';}
-  clearTimeout(saveTimer);saveTimer=setTimeout(()=>$('saved').textContent='',2000);
-  $('json').value=JSON.stringify(cfg,null,1);
-}
+const PRODUCTS={
+  rosa:{
+    h1:'Precio de venta Rosas', sheet:'Colombia-Bogotá-Miami', size:'len',
+    ex:{title:'Rosa',len:40,stems:350,price:0.25,weight:20,profit:25,r7:0.80,r9:1.87,r10:5.50,r14:12.5}
+  },
+  hydrangea:{
+    h1:'Precio de venta Hydrangeas', sheet:'Colombia-Medellín-Miami', size:'grade',
+    grades:{Select:{stems:45,price:0.63},Prem:{stems:40,price:1.35},Extra:{stems:30,price:0.55},Jumbo:{stems:30,price:0.48}},
+    ex:{title:'Hydrangea',grade:'Select',stems:45,price:0.63,weight:5.5,profit:11,r7:0.80,r9:1.93,r10:5.00,r14:12.5}
+  },
+  others:{
+    h1:'Precio de venta Others', sheet:'Colombia-Bogotá-Miami', size:'grade',
+    grades:{Select:{stems:700,price:0.13},Prem:{stems:500,price:0.17},Extra:{stems:100,price:0.65},Jumbo:{stems:180,price:0.48}},
+    ex:{title:'Others',grade:'Select',stems:700,price:0.13,weight:4.5,profit:11,r7:0.80,r9:1.87,r10:5.50,r14:12.5}
+  }
+};
+const FIELDS=['title','len','grade','stems','price','weight','profit','r7','r9','r10','r14'];
+const state={};
+let cur=null;
 
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=v=>{const x=parseFloat(v);return isFinite(x)?x:NaN;};
-function fmt(v,d){const [i,dec]=Math.abs(v).toFixed(d).split('.');return (v<0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(dec?','+dec:'');}
-const usd=(v,d=2)=>isFinite(v)?'$'+fmt(v,d):'—';
-const nn=(v,d=2)=>fmt(v,d).replace(/,?0+$/,'')||'0';
-const P=()=>cfg.products[cur];
+const n=id=>parseFloat($(id).value);
+function fmt(v,d){
+  const [i,dec]=Math.abs(v).toFixed(d).split('.');
+  return (v<0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(dec?','+dec:'');
+}
+const usd=(v,d=2)=>'$'+fmt(v,d);
+const num=(v,d)=>fmt(v,d).replace(/,?0+$/,'')||'0';
 
-/* ---------- cálculo ---------- */
-function compute(p,price,stems,w,pmode,profit){
-  const lines=p.costs.map(c=>{
-    const v=num(c.value)||0;let per=0,det='';
-    switch(c.type){
-      case 'kg': per=v*w/stems; det=`${usd(v)}/kg × ${nn(w)} kg ÷ ${fmt(stems,0)} tallos`;break;
-      case 'box':per=v/stems;   det=`${usd(v)}/caja ÷ ${fmt(stems,0)} tallos`;break;
-      case 'stem':per=v;        det=`${usd(v,3)} por tallo`;break;
-      case 'pct':per=price*v/100;det=`${nn(v)}% de la compra`;break;
-    }
-    return {name:c.name||'(sin nombre)',det,per};
-  });
-  const cost=price+lines.reduce((a,l)=>a+l.per,0);
-  let pr,pdet;
-  if(pmode==='pct'){pr=cost*profit/100;pdet=`${nn(profit)}% × (Compra + costos) = ${nn(profit)}% × ${usd(cost,3)}`;}
-  else{pr=profit/stems;pdet=`${usd(profit)}/caja ÷ ${fmt(stems,0)} tallos`;}
-  return {lines,cost,profit:pr,pdet,sale:cost+pr};
-}
+function save(){ if(cur){state[cur]={};FIELDS.forEach(k=>state[cur][k]=$(k).value);} }
+function fill(vals){ FIELDS.forEach(k=>{ if(vals[k]!==undefined) $(k).value=vals[k]; }); }
 
-/* ---------- render ---------- */
-function renderTabs(){
-  $('tabs').innerHTML=cfg.products.map((p,i)=>`<button type="button" data-i="${i}" class="${i===cur?'on':''}">${esc(p.name||'Sin nombre')}</button>`).join('')+
-    `<button type="button" class="add" id="addFlower">+ Flor</button>`;
-}
-function renderGradeSelect(keep){
-  const p=P(),sel=$('grade'),old=keep?sel.value:null;
-  sel.innerHTML=p.grades.map((g,i)=>`<option value="${i}">${esc(g.name)}${p.size==='Length'&&g.name!==''?' cm':''}</option>`).join('')||'<option value="">—</option>';
-  if(old!==null&&old<p.grades.length) sel.value=old;
-  $('gradeLbl').textContent=p.size;
-}
-function fillFormFromProduct(){
-  const p=P(),g=p.grades[0]||{stems:'',price:''};
-  form={title:p.name,grade:'0',stems:g.stems,price:g.price,weight:p.weight,pmode:p.pmode,profit:p.profit};
-  applyForm();
-}
-function applyForm(){
-  $('title').value=form.title;renderGradeSelect(false);$('grade').value=form.grade;
-  $('stems').value=form.stems;$('price').value=form.price;$('weight').value=form.weight;$('profit').value=form.profit;
-  setPMode(form.pmode,false);
-}
-function setPMode(m,recalc=true){
-  form.pmode=m;
-  document.querySelectorAll('#pmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  $('profitUnit').textContent=m==='pct'?'%':'USD';
-  $('profitHint').textContent=m==='pct'?'Porcentaje sobre (Compra + todos los costos)':'Utilidad por caja';
-  if(recalc)calc();
-}
-function renderConfig(){
-  const p=P();
-  $('cfgTitle').textContent=`Configuración V-Day · ${p.name||'Sin nombre'}`;
-  $('cName').value=p.name;$('cSize').value=p.size;$('cWeight').value=p.weight;$('cSheet').value=p.sheet||'';
-  $('cPMode').value=p.pmode;$('cProfit').value=p.profit;
-  $('gHead').textContent=p.size==='Length'?'Length (cm)':'Grade';
-  $('gRows').innerHTML=p.grades.map((g,i)=>`<tr>
-    <td><input data-g="${i}" data-k="name" value="${esc(g.name)}"></td>
-    <td><input data-g="${i}" data-k="stems" type="number" step="1" min="1" value="${esc(g.stems)}"></td>
-    <td><input data-g="${i}" data-k="price" type="number" step="any" min="0" value="${esc(g.price)}"></td>
-    <td class="x"><button type="button" title="Eliminar grado" data-delg="${i}">×</button></td></tr>`).join('');
-  $('cRows').innerHTML=p.costs.map((c,i)=>`<tr>
-    <td><input data-c="${i}" data-k="name" value="${esc(c.name)}"></td>
-    <td><select data-c="${i}" data-k="type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${k===c.type?' selected':''}>${v}</option>`).join('')}</select></td>
-    <td><input data-c="${i}" data-k="value" type="number" step="any" value="${esc(c.value)}"></td>
-    <td class="x"><button type="button" title="Eliminar concepto" data-delc="${i}">×</button></td></tr>`).join('');
-  $('delFlower').disabled=cfg.products.length<=1;
-  $('confirm').hidden=true;
-  $('json').value=JSON.stringify(cfg,null,1);
-}
-function renderAll(){
-  renderTabs();
-  $('h1').textContent=`Precio de venta V-Day ${P().name||''}`;
-  $('sumGrade').textContent=P().size==='Length'?'Length':'Grade';
-  renderConfig();calc();
+function switchTo(p){
+  if(!PRODUCTS[p]) p='rosa';
+  if(p===cur) return;
+  save();
+  cur=p; const P=PRODUCTS[p];
+  document.body.className='p-'+p;
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  $('h1').textContent=P.h1;
+  $('costSum').textContent=`Costos base (de la hoja ${P.sheet})`;
+  $('lenField').hidden=P.size!=='len';
+  $('gradeField').hidden=P.size!=='grade';
+  if(P.grades) $('grade').innerHTML=Object.keys(P.grades).map(g=>`<option>${g}</option>`).join('');
+  fill(state[p]||P.ex);
+  calc();
 }
 
-function readForm(){
-  form.title=$('title').value;form.grade=$('grade').value;
-  form.stems=$('stems').value;form.price=$('price').value;form.weight=$('weight').value;form.profit=$('profit').value;
-}
 function calc(){
-  readForm();
-  const p=P();
-  const stems=num(form.stems),price=num(form.price),w=num(form.weight),profit=num(form.profit);
-  const g=p.grades[form.grade];
-  const size=g?` ${g.name}${p.size==='Length'?' cm':''}`:'';
-  if(![stems,price,w,profit].every(isFinite)||stems<=0){
+  const P=PRODUCTS[cur];
+  const title=$('title').value.trim()||'Producto';
+  const size=P.size==='len' ? ($('len').value!==''?` ${$('len').value} cm`:'') : ` ${$('grade').value}`;
+  const stems=n('stems'), price=n('price'), w=n('weight'), profit=n('profit');
+  const r7=n('r7'), r9=n('r9'), r10=n('r10'), r14p=n('r14'), r14=r14p/100;
+  if([stems,price,w,profit,r7,r9,r10,r14].some(v=>!isFinite(v))||stems<=0){
     $('err').textContent='Completa todos los campos (No. Stems debe ser mayor que 0).';
-  } else {
-    $('err').textContent='';
-    const r=compute(p,price,stems,w,form.pmode,profit);
-    const pc=v=>r.sale>0?fmt(v/r.sale*100,1)+'%':'—';
-    $('prod').textContent=(form.title.trim()||p.name||'Producto')+size;
-    $('sale').textContent=usd(r.sale,2);
-    $('exact').textContent='Valor exacto: '+usd(r.sale,4);
-    $('boxLbl').textContent=`Venta por caja (${fmt(stems,0)} tallos)`;
-    $('saleBox').textContent=usd(r.sale*stems,2);
-    const rows=[['Compra (Price)','Dato digitado',price],...r.lines.filter(l=>l.per!==0).map(l=>[l.name,l.det,l.per]),['Profit',r.pdet,r.profit]];
-    $('rows').innerHTML=rows.map(([c,s,v])=>`<tr><td>${esc(c)}<small>${esc(s)}</small></td><td class="num">${usd(v,3)}</td><td class="num">${pc(v)}</td></tr>`).join('')+
-      `<tr class="total"><td>Precio de venta</td><td class="num">${usd(r.sale,3)}</td><td class="num">100,0%</td></tr>`;
-    const active=p.costs.filter(c=>num(c.value)).map(c=>`${c.name} ${c.type==='pct'?nn(num(c.value))+'%':usd(num(c.value))+(c.type==='kg'?'/kg':c.type==='box'?'/caja':'/tallo')}`);
-    $('foot').textContent=`Costos V-Day${p.sheet?' ('+p.sheet+')':''}: ${active.join(', ')||'ninguno'}. Conceptos en 0 no se muestran.`;
+    return;
   }
-  // resumen
-  const wS=isFinite(w)?w:num(p.weight),prS=isFinite(profit)?profit:num(p.profit);
-  $('sumRows').innerHTML=p.grades.map((gr,i)=>{
-    const s=num(gr.stems),pr=num(gr.price);
-    if(!(s>0)||!isFinite(pr)||!isFinite(wS)||!isFinite(prS))return `<tr><td>${esc(gr.name)}</td><td class="num" colspan="4">Datos incompletos</td></tr>`;
-    const r=compute(p,pr,s,wS,form.pmode,prS);
-    return `<tr class="${String(i)===form.grade?'sel':''}"><td>${esc(gr.name)}${p.size==='Length'?' cm':''}</td><td class="num">${fmt(s,0)}</td><td class="num">${usd(pr,3)}</td><td class="num"><b>${usd(r.sale,2)}</b></td><td class="num">${usd(r.sale*s,2)}</td></tr>`;
-  }).join('')||'<tr><td colspan="5">Agrega grados en la configuración.</td></tr>';
+  $('err').textContent='';
+  const st=fmt(stems,0), wk=num(w,2);
+  const items=[
+    ['Compra (Price)','Dato digitado',price],
+    ['Anthony',`${usd(r7)}/kg × ${wk} kg ÷ ${st} tallos`,r7*w/stems],
+    ['Freight',`${usd(r9)}/kg × ${wk} kg ÷ ${st} tallos`,r9*w/stems],
+    ['Handling VV NY',`${usd(r10)}/caja ÷ ${st} tallos`,r10/stems],
+    ['Profit',`${usd(profit)}/caja ÷ ${st} tallos`,profit/stems],
+    ['Import Duty',`${num(r14p,2)}% de la compra`,price*r14],
+  ];
+  const sale=items.reduce((a,x)=>a+x[2],0);
+  const pct=v=>sale>0?fmt(v/sale*100,1)+'%':'—';
+
+  $('prod').textContent=title+size;
+  $('sale').textContent=usd(sale,2);
+  $('exact').textContent='Valor exacto: '+usd(sale,4);
+  $('boxLbl').textContent=`Venta por caja (${st} tallos)`;
+  $('saleBox').textContent=usd(sale*stems,2);
+  $('rows').innerHTML=items.map(([c,s,v])=>
+    `<tr><td>${c}<small>${s}</small></td><td>${usd(v,3)}</td><td>${pct(v)}</td></tr>`).join('')+
+    `<tr class="total"><td>Precio de venta</td><td>${usd(sale,3)}</td><td>${sale>0?'100,0%':'—'}</td></tr>`;
+  $('foot').textContent=`Costos base: Anthony ${usd(r7)}/kg, Freight ${usd(r9)}/kg, Handling ${usd(r10)}/caja, Import Duty ${num(r14p,2)}%.`;
 }
 
-/* ---------- eventos: formulario ---------- */
-$('f').addEventListener('submit',e=>{e.preventDefault();calc();});
-['title','stems','price','weight','profit'].forEach(id=>$(id).addEventListener('input',calc));
 $('grade').addEventListener('change',()=>{
-  const g=P().grades[$('grade').value];
+  const g=PRODUCTS[cur].grades?.[$('grade').value];
   if(g){$('stems').value=g.stems;$('price').value=g.price;}
   calc();
 });
-$('pmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  const m=b.dataset.m;if(m===form.pmode)return;
-  // al cambiar de modo, usar el profit por defecto si coincide; si no, un valor de referencia
-  const p=P();$('profit').value=p.pmode===m?p.profit:(m==='pct'?20:p.profit);
-  setPMode(m);});
-$('resetForm').addEventListener('click',()=>{fillFormFromProduct();calc();});
-$('tabs').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.id==='addFlower'){
-    cfg.products.push({name:'Nueva flor',size:'Grade',sheet:'',weight:5,pmode:'box',profit:11,
-      grades:[{name:'Select',stems:100,price:0.30}],costs:baseCosts(1.87,5.50)});
-    cur=cfg.products.length-1;save();fillFormFromProduct();renderAll();
-    $('cName').focus();$('cName').select();return;
-  }
-  cur=+b.dataset.i;fillFormFromProduct();renderAll();
+$('f').addEventListener('submit',e=>{e.preventDefault();calc();});
+document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',calc));
+$('reset').addEventListener('click',()=>{
+  const P=PRODUCTS[cur];
+  if(P.grades) $('grade').innerHTML=Object.keys(P.grades).map(g=>`<option>${g}</option>`).join('');
+  fill(P.ex); calc();
 });
-
-/* ---------- eventos: configuración ---------- */
-function onProductField(){
-  const p=P();
-  p.name=$('cName').value;p.size=$('cSize').value;p.sheet=$('cSheet').value;
-  p.weight=num($('cWeight').value);p.pmode=$('cPMode').value;p.profit=num($('cProfit').value);
-  save();renderTabs();
-  $('h1').textContent=`Precio de venta V-Day ${p.name||''}`;
-  $('cfgTitle').textContent=`Configuración V-Day · ${p.name||'Sin nombre'}`;
-  $('gHead').textContent=p.size==='Length'?'Length (cm)':'Grade';
-  $('sumGrade').textContent=p.size==='Length'?'Length':'Grade';
-  renderGradeSelect(true);calc();
-}
-['cName','cSize','cWeight','cSheet','cPMode','cProfit'].forEach(id=>$(id).addEventListener('input',onProductField));
-$('cWeight').addEventListener('change',()=>{$('weight').value=P().weight;calc();});
-$('cProfit').addEventListener('change',()=>{if(P().pmode===form.pmode){$('profit').value=P().profit;calc();}});
-$('cPMode').addEventListener('change',()=>{$('profit').value=P().profit;setPMode(P().pmode);});
-
-$('gRows').addEventListener('input',e=>{
-  const t=e.target,i=t.dataset.g;if(i===undefined)return;
-  const g=P().grades[i];g[t.dataset.k]=t.dataset.k==='name'?t.value:num(t.value);
-  save();renderGradeSelect(true);
-  if(String(i)===$('grade').value&&t.dataset.k!=='name'){$('stems').value=g.stems;$('price').value=g.price;}
-  calc();
-});
-$('gRows').addEventListener('click',e=>{
-  const i=e.target.dataset.delg;if(i===undefined)return;
-  P().grades.splice(+i,1);save();renderGradeSelect(false);renderConfig();
-  $('grade').dispatchEvent(new Event('change'));
-});
-$('addGrade').addEventListener('click',()=>{
-  const p=P(),last=p.grades[p.grades.length-1]||{stems:100,price:0.30};
-  p.grades.push({name:p.size==='Length'?'':'Nuevo',stems:last.stems,price:last.price});
-  save();renderGradeSelect(true);renderConfig();calc();
-  const ins=$('gRows').querySelectorAll('tr:last-child input');if(ins[0])ins[0].focus();
-});
-
-$('cRows').addEventListener('input',e=>{
-  const t=e.target,i=t.dataset.c;if(i===undefined)return;
-  const c=P().costs[i];c[t.dataset.k]=t.dataset.k==='value'?num(t.value):t.value;
-  save();calc();
-});
-$('cRows').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){const c=P().costs[e.target.dataset.c];c.type=e.target.value;save();calc();}});
-$('cRows').addEventListener('click',e=>{
-  const i=e.target.dataset.delc;if(i===undefined)return;
-  P().costs.splice(+i,1);save();renderConfig();calc();
-});
-$('addCost').addEventListener('click',()=>{
-  P().costs.push({name:'Nuevo concepto',type:'box',value:0});
-  save();renderConfig();calc();
-  const ins=$('cRows').querySelectorAll('tr:last-child input');if(ins[0]){ins[0].focus();ins[0].select();}
-});
-
-/* confirmaciones dentro de la página (sin alert/confirm) */
-function ask(msg,label,fn){
-  const box=$('confirm');box.hidden=false;
-  box.innerHTML=`${esc(msg)} <button type="button" class="btn danger small" id="yes">${esc(label)}</button> <button type="button" class="btn ghost small" id="no">Cancelar</button>`;
-  $('yes').onclick=()=>{box.hidden=true;fn();};$('no').onclick=()=>{box.hidden=true;};
-}
-$('delFlower').addEventListener('click',()=>{
-  if(cfg.products.length<=1)return;
-  ask(`¿Eliminar "${P().name}" y toda su configuración?`,'Sí, eliminar',()=>{
-    cfg.products.splice(cur,1);cur=Math.max(0,cur-1);save();fillFormFromProduct();renderAll();});
-});
-$('resetAll').addEventListener('click',()=>{
-  ask('¿Volver todas las flores, grados y costos a los valores originales? Se pierden los cambios.','Sí, restablecer',()=>{
-    cfg=defaults();cur=0;save();fillFormFromProduct();renderAll();});
-});
-
-/* respaldo */
-$('copyJson').addEventListener('click',async()=>{
-  const t=$('json');t.select();
-  try{await navigator.clipboard.writeText(t.value);$('jsonMsg').textContent='Copiado';}
-  catch(e){$('jsonMsg').textContent='Selecciona el texto y cópialo con Ctrl+C';}
-});
-$('loadJson').addEventListener('click',()=>{
-  try{const c=JSON.parse($('json').value);if(!valid(c))throw 0;
-    cfg=c;cur=0;save();fillFormFromProduct();renderAll();$('jsonMsg').textContent='Configuración cargada';}
-  catch(e){$('jsonMsg').textContent='El texto no es una configuración válida';}
-});
-
-fillFormFromProduct();renderAll();
+window.addEventListener('hashchange',()=>switchTo(location.hash.slice(1)));
+switchTo(location.hash.slice(1)||'rosa');
 </script>
 </body>
 </html>
